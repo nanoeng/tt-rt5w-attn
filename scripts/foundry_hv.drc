@@ -1,0 +1,10 @@
+# ChipFoundry special checks reported for TTSKY26e (30 Nov 2026), verbatim rules.
+# usage: klayout -b -r scripts/foundry_hv.drc -rd input=gds/tt_um_rt5w_attn.gds -rd report=out.lyrdb
+# (needs a KLayout build with Ruby, e.g. 0.30.x)
+source($input)
+report("ChipFoundry HVI / HVNTM checks", $report)
+hvi   = input(75, 20)
+hvntm = input(125, 20)
+ptap  = (input(65, 44) & input(94, 20)) - input(64, 20)
+hvi.width(0.84.um).output("hvi.width", "HVI width < 0.84um")
+(hvntm - ptap.sized(0.185.um)).space(0.7.um).output("hvntm.space", "HVNTM space < 0.7um")

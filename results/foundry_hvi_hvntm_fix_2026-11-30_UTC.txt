@@ -1,0 +1,25 @@
+RT5W -- task: ChipFoundry HVI width / HVNTM space fix for TTSKY26e, 2026-11-30 UTC
+Foundry report (rejected revision, = c6daccb gds/): 299 HVI width < 0.84 um, 90 HVNTM space < 0.7 um
+(rt5w_lsbank 212/87, rt5w_hvif 76/3, rt5w_readout 11/-). Reproduced exactly here with the foundry snippet
+(scripts/foundry_hv.drc, KLayout 0.30.13): hvi.width 299.
+
+Root causes
+  HVI   : scripts/hvi_from_magic.py (21 Nov, magic 8.3.568 hvi.5 fix) replaced every cell's HVI by magic's regenerated
+          HVI -> 0.66-0.81 um pieces and corner-only contacts. The drawn GDS (d102207) had 0 HVI width errors but
+          876 hvi.5 in magic 8.3.568 (mask hints); restoring the stock HVI only in the hvl std cells: 818 hvi.5.
+  HVNTM : the top-level HVNTM gap closing of design/layout/merge.py covered the p-tap rails of the hvl rows
+          (31 p-taps inside HVNTM; the 0.185 um cut leaves 0.54 um holes). Present since d102207 (90 errors).
+
+Fix (scripts/foundry_marker_fix.py, now step 3 of scripts/hvi_fix.sh; flat shapes in the top cell only)
+  HVI   : cells keep magic's HVI; top cell += drawn HVI - current HVI (union = drawn HVI + 41.8 um2 of magic additions;
+          nothing outside the drawn HVI -> no HVI over low-voltage devices).
+  HVNTM : top-level fill cut by p-tap + 0.185 um; pieces still in a < 0.7 um space/width dropped (277 -> 246 polygons).
+  XOR vs rejected GDS: only 75/20 (82388 um2) and 125/20 (333 um2) differ.
+
+Sign-off of the new gds/tt_um_rt5w_attn.gds
+  foundry snippet (KLayout 0.30.13)          : hvi.width 0, hvntm.space 0
+  magic 8.3.568 DRC, maskhints yes (= CI)    : 0  (runner reproduces 876 hvi.5 on d102207)
+  TT precheck, tt-support-tools db54888 (latest main, incl. new lvtn/nwell check), magic 8.3.568: PASS (all checks)
+  full-chip LVS (magic + netgen)             : Circuits match uniquely
+  merge.py re-run == drawn GDS of d102207    : identical, all layers (flat XOR)
+CI: new job foundry_hv in .github/workflows/gds.yaml (scripts/foundry_hv_check.py, pip klayout).

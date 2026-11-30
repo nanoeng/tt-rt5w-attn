@@ -51,6 +51,18 @@ jobs:
             ls -R tt/precheck/reports || true
           fi
 
+  # ChipFoundry special checks that the TT precheck does not run (TTSKY26e rejection, 30 Nov 2026):
+  # HVI width >= 0.84 um, HVNTM space >= 0.7 um after cutting p-taps + 0.185 um.
+  foundry_hv:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install klayout
+      - run: python scripts/foundry_hv_check.py gds/tt_um_rt5w_attn.gds
+
   viewer:
     needs: gds
     runs-on: ubuntu-24.04
