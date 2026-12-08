@@ -1,0 +1,14 @@
+=== temperature (tt models), keys written at 27 C and held; codes vs the 27 C ideal codes
+T  -40.0 C: I_u monitor   96.1 nA; codes [146, 22, 7, 79] (ideal [130, 24, 9, 91]) err 16 LSB, x-scale 1.472; codes [228, 27, 0, 0] (ideal [225, 30, 0, 0]) err 3 LSB, x-scale 1.062; codes [223, 28, 4, 1] (ideal [208, 39, 7, 1]) err 15 LSB, x-scale 1.232
+T    0.0 C: I_u monitor  111.5 nA; codes [134, 22, 8, 91] (ideal [130, 24, 9, 91]) err 4 LSB, x-scale 1.075; codes [221, 34, 0, 0] (ideal [225, 30, 0, 0]) err 4 LSB, x-scale 0.940; codes [215, 34, 5, 1] (ideal [208, 39, 7, 1]) err 7 LSB, x-scale 1.105
+T   27.0 C: I_u monitor  121.9 nA; codes [127, 22, 8, 98] (ideal [130, 24, 9, 91]) err 7 LSB, x-scale 1.062; codes [217, 38, 0, 0] (ideal [225, 30, 0, 0]) err 8 LSB, x-scale 0.872; codes [210, 37, 6, 1] (ideal [208, 39, 7, 1]) err 2 LSB, x-scale 1.032
+T   60.0 C: I_u monitor  134.8 nA; codes [120, 22, 8, 104] (ideal [130, 24, 9, 91]) err 13 LSB, x-scale 1.057; codes [212, 43, 0, 0] (ideal [225, 30, 0, 0]) err 13 LSB, x-scale 0.797; codes [205, 41, 8, 1] (ideal [208, 39, 7, 1]) err 3 LSB, x-scale 0.957
+T   85.0 C: I_u monitor  144.5 nA; codes [116, 23, 9, 108] (ideal [130, 24, 9, 91]) err 17 LSB, x-scale 1.045; codes [208, 46, 0, 0] (ideal [225, 30, 0, 0]) err 17 LSB, x-scale 0.750; codes [200, 44, 9, 2] (ideal [208, 39, 7, 1]) err 8 LSB, x-scale 0.907
+T  125.0 C: I_u monitor  159.7 nA; codes [109, 23, 9, 113] (ideal [130, 24, 9, 91]) err 22 LSB, x-scale 1.022; codes [203, 52, 0, 0] (ideal [225, 30, 0, 0]) err 22 LSB, x-scale 0.680; codes [194, 48, 11, 2] (ideal [208, 39, 7, 1]) err 14 LSB, x-scale 0.837
+=== temperature (tt models), keys RE-WRITTEN at each T (V_w scaled with nU_T,p(T)); codes vs ideal
+T  -40.0 C (re-written): codes [128, 23, 8, 97] err 6 LSB; codes [218, 37, 0, 0] err 7 LSB; codes [211, 37, 6, 1] err 3 LSB
+T    0.0 C (re-written): codes [127, 22, 8, 97] err 6 LSB; codes [217, 38, 0, 0] err 8 LSB; codes [210, 37, 6, 1] err 2 LSB
+T   27.0 C (re-written): codes [127, 22, 8, 98] err 7 LSB; codes [217, 38, 0, 0] err 8 LSB; codes [210, 37, 6, 1] err 2 LSB
+T   60.0 C (re-written): codes [128, 22, 8, 98] err 7 LSB; codes [217, 38, 0, 0] err 8 LSB; codes [211, 37, 6, 1] err 3 LSB
+T   85.0 C (re-written): codes [128, 22, 8, 97] err 6 LSB; codes [217, 38, 0, 0] err 8 LSB; codes [211, 37, 6, 1] err 3 LSB
+T  125.0 C (re-written): codes [128, 22, 8, 97] err 6 LSB; codes [217, 38, 0, 0] err 8 LSB; codes [211, 36, 6, 1] err 3 LSB

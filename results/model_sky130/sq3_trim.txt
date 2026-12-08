@@ -1,0 +1,24 @@
+tt    27 C: step up 0.803 mV (sigma over cells 0.063 mV), down 0.572 mV (sigma 0.078); asymmetry +40.49 % (sigma 20.07 %); eta = dw/nU_T,p = 1.520 % per pulse
+ss   -40 C: step up 1.348 mV (sigma over cells 0.074 mV), down 0.302 mV (sigma 0.095); asymmetry +345.98 % (sigma 164.53 %); eta = dw/nU_T,p = 3.122 % per pulse
+ff   125 C: step up -0.311 mV (sigma over cells 0.058 mV), down 2.136 mV (sigma 0.064); asymmetry -114.55 % (sigma 2.75 %); eta = dw/nU_T,p = -0.451 % per pulse
+droop tt    27 C (1 ms hold, gmin 1e-15): w-dcol +0.0 V: -9.00 uV/ms, w-dcol +0.3 V: -13.00 uV/ms, w-dcol -0.3 V: -5.00 uV/ms
+droop tt    85 C (1 ms hold, gmin 1e-15): w-dcol +0.0 V: -840.00 uV/ms, w-dcol +0.3 V: -842.00 uV/ms, w-dcol -0.3 V: -839.00 uV/ms
+droop ff   125 C (1 ms hold, gmin 1e-15): w-dcol +0.0 V: -34825.00 uV/ms, w-dcol +0.3 V: -34730.00 uV/ms, w-dcol -0.3 V: -34940.00 uV/ms
+droop ss   -40 C (1 ms hold, gmin 1e-15): w-dcol +0.0 V: -6.00 uV/ms, w-dcol +0.3 V: -10.00 uV/ms, w-dcol -0.3 V: -2.00 uV/ms
+Pulse-width sweep (10 cells each; samples 1 us apart include <= 35 uV droop at 125 C):
+width 1 clocks, tt    27 C: up +0.810 mV, down +0.542 mV (10 cells)
+width 2 clocks, tt    27 C: up +1.447 mV, down +1.205 mV (10 cells)
+width 4 clocks, tt    27 C: up +2.535 mV, down +2.543 mV (10 cells)
+width 8 clocks, tt    27 C: up +5.029 mV, down +5.245 mV (10 cells)
+width 1 clocks, ss   -40 C: up +1.541 mV, down +0.265 mV (10 cells)
+width 2 clocks, ss   -40 C: up +1.768 mV, down +0.737 mV (10 cells)
+width 4 clocks, ss   -40 C: up +3.451 mV, down +1.738 mV (10 cells)
+width 8 clocks, ss   -40 C: up +4.658 mV, down +3.739 mV (10 cells)
+width 1 clocks, ff   125 C: up -0.298 mV, down +2.150 mV (10 cells)
+width 2 clocks, ff   125 C: up +0.355 mV, down +3.276 mV (10 cells)
+width 4 clocks, ff   125 C: up +1.799 mV, down +5.463 mV (10 cells)
+width 8 clocks, ff   125 C: up +4.630 mV, down +9.609 mV (10 cells)
+width 1 clocks, tt    85 C: up +0.320 mV, down +1.148 mV (10 cells)
+width 2 clocks, tt    85 C: up +1.065 mV, down +2.015 mV (10 cells)
+width 4 clocks, tt    85 C: up +2.335 mV, down +3.721 mV (10 cells)
+width 8 clocks, tt    85 C: up +5.028 mV, down +7.102 mV (10 cells)

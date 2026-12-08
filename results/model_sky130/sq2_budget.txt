@@ -1,0 +1,12 @@
+=== chain error budget (behavioural die model carrying the sky130 block MC, tt 27 C, 200 dies)
+source alone            S0: MAE / max(std)     S1 (per-cell key cal): MAE / max(std)   [LSB, medians]
+none (quantisation)       0.00 /   0.0              0.43 /   2.0
+cell gain                22.32 /  87.0              0.74 /   3.0
+cell slope                4.47 /  13.0              0.47 /   2.0
+IDAC                      1.08 /   4.0              0.48 /   2.0
+k-scale                   6.08 /  25.0              0.51 /   2.0
+softmax row slope         0.89 /   3.0              0.52 /   2.0
+softmax offset d          1.04 /   3.0              1.53 /   4.0
+output offset             0.28 /   1.0              0.61 /   2.0
+all                      24.22 /  97.0              1.75 /   6.0
+transistor-level full-chain MC (30 dies, S0, 6 vectors): MAE median 24.73, max|err| median 93 LSB  (behavioural S0, all sources: 24.22 / 97)

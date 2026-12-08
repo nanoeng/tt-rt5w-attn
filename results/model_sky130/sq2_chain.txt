@@ -1,0 +1,33 @@
+=== full-chain MC (uncalibrated keys, DC shares, codes = round(255 a)), tt 27 C, 30 dies
+ideal codes: [np.int64(64), np.int64(64), np.int64(64), np.int64(64)]; [np.int64(225), np.int64(30), np.int64(0), np.int64(0)]; [np.int64(130), np.int64(24), np.int64(9), np.int64(91)]; [np.int64(201), np.int64(33), np.int64(13), np.int64(8)]; [np.int64(44), np.int64(52), np.int64(52), np.int64(107)]; [np.int64(81), np.int64(122), np.int64(28), np.int64(25)]
+die 100: max |err|   206 LSB, MAE  36.25; per vector 94 206 16 21 68 22
+die 101: max |err|   109 LSB, MAE  31.58; per vector 109 62 59 11 40 79
+die 102: max |err|    76 LSB, MAE  19.17; per vector 53 2 46 21 76 33
+die 103: max |err|   216 LSB, MAE  47.62; per vector 70 216 79 45 44 46
+die 104: max |err|   209 LSB, MAE  54.29; per vector 156 209 73 15 104 95
+die 105: max |err|   101 LSB, MAE  34.29; per vector 66 82 94 3 37 101
+die 106: max |err|    69 LSB, MAE  17.04; per vector 48 5 16 8 35 69
+die 107: max |err|    63 LSB, MAE  12.62; per vector 22 16 63 15 23 10
+die 108: max |err|    87 LSB, MAE  23.71; per vector 87 11 37 16 71 54
+die 109: max |err|   126 LSB, MAE  39.79; per vector 126 29 45 39 123 74
+die 110: max |err|    93 LSB, MAE  24.62; per vector 93 29 45 28 69 31
+die 111: max |err|    56 LSB, MAE  13.75; per vector 37 13 25 7 56 8
+die 112: max |err|   140 LSB, MAE  38.92; per vector 137 29 47 18 140 86
+die 113: max |err|    56 LSB, MAE  22.25; per vector 56 29 54 32 38 29
+die 114: max |err|    97 LSB, MAE  27.50; per vector 33 70 97 5 54 70
+die 115: max |err|   189 LSB, MAE  41.21; per vector 64 189 108 23 47 50
+die 116: max |err|    60 LSB, MAE  20.33; per vector 39 24 14 30 60 29
+die 117: max |err|    55 LSB, MAE  14.71; per vector 55 21 17 19 31 28
+die 118: max |err|   158 LSB, MAE  51.71; per vector 158 121 139 23 105 61
+die 119: max |err|   108 LSB, MAE  31.96; per vector 41 108 95 12 77 46
+die 120: max |err|    70 LSB, MAE  13.29; per vector 38 13 8 6 70 21
+die 121: max |err|    82 LSB, MAE  17.71; per vector 30 15 82 10 37 9
+die 122: max |err|    56 LSB, MAE  19.96; per vector 56 29 36 40 36 13
+die 123: max |err|   211 LSB, MAE  41.62; per vector 75 211 55 24 41 35
+die 124: max |err|    87 LSB, MAE  24.42; per vector 75 23 87 24 35 43
+die 125: max |err|    93 LSB, MAE  19.29; per vector 53 9 93 9 27 40
+die 126: max |err|    93 LSB, MAE  26.92; per vector 74 1 80 16 93 38
+die 127: max |err|    85 LSB, MAE  23.08; per vector 50 15 85 22 55 45
+die 128: max |err|   114 LSB, MAE  24.83; per vector 114 19 81 12 56 11
+die 129: max |err|   202 LSB, MAE  41.79; per vector 80 202 51 23 38 69
+summary: max|err| median 93, p90 206, max 216 LSB; MAE median 24.73 LSB; dies within 7.65 LSB: 0/30

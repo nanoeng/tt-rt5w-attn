@@ -1,0 +1,7 @@
+=== SQ4 decision-rate rule, sky130 macro (3.3 V analog only)
+tt: window 1000 clk (50 us; T_s,max 31.4 us), pass 75.6 us, E_dec 4.22 nJ, E_wake 3.35 nJ, P_off 11.7 uW; ADXL367 (1.78 uW): r* = -1,310/s (negative: standby alone exceeds the incumbent); HM0360 (500 uW): r* = 64,512/s, capped by the pass rate 7,375/s
+tt: window 780 clk (39 us; T_s,max 31.4 us), pass 64.6 us, E_dec 3.61 nJ, E_wake 3.35 nJ, P_off 11.7 uW; ADXL367 (1.78 uW): r* = -1,426/s (negative: standby alone exceeds the incumbent); HM0360 (500 uW): r* = 70,208/s, capped by the pass rate 8,026/s
+ss: window 1000 clk (50 us; T_s,max 30.8 us), pass 75.6 us, E_dec 3.36 nJ, E_wake 2.67 nJ, P_off 11.0 uW; ADXL367 (1.78 uW): r* = -1,523/s (negative: standby alone exceeds the incumbent); HM0360 (500 uW): r* = 81,055/s, capped by the pass rate 7,375/s
+ss: window 770 clk (38 us; T_s,max 30.8 us), pass 64.1 us, E_dec 2.85 nJ, E_wake 2.67 nJ, P_off 11.0 uW; ADXL367 (1.78 uW): r* = -1,664/s (negative: standby alone exceeds the incumbent); HM0360 (500 uW): r* = 88,566/s, capped by the pass rate 8,058/s
+ff: window 1000 clk (50 us; T_s,max 31.7 us), pass 75.6 us, E_dec 5.47 nJ, E_wake 4.34 nJ, P_off 13.1 uW; ADXL367 (1.78 uW): r* = -1,151/s (negative: standby alone exceeds the incumbent); HM0360 (500 uW): r* = 49,647/s, capped by the pass rate 7,375/s
+ff: window 790 clk (40 us; T_s,max 31.7 us), pass 65.1 us, E_dec 4.71 nJ, E_wake 4.34 nJ, P_off 13.1 uW; ADXL367 (1.78 uW): r* = -1,248/s (negative: standby alone exceeds the incumbent); HM0360 (500 uW): r* = 53,814/s, capped by the pass rate 7,994/s

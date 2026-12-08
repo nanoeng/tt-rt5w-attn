@@ -1,0 +1,4 @@
+V_B buffer tt    27 C: linear (<= 3 mV after VBCAL) for V_B in 0.60..2.50 V; slope 0.9971; residual at V_B = 0.91 V: -0.6 mV
+V_B buffer ss   -40 C: linear (<= 3 mV after VBCAL) for V_B in 0.60..2.50 V; slope 0.9968; residual at V_B = 0.91 V: -0.7 mV
+V_B buffer ff   125 C: linear (<= 3 mV after VBCAL) for V_B in 0.60..2.50 V; slope 0.9974; residual at V_B = 0.91 V: -0.4 mV
+R7 (sky130) := V_B within 0.60..2.50 V (all corners). Falsification record (2026-11-21): V_B 0.91..1.73 V.

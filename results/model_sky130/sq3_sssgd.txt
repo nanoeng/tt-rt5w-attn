@@ -1,0 +1,54 @@
+=== sky130 die model + calibration + SS-SGD (tt 27 C), 200 dies; spec max|err| <= 7.65 LSB
+--- width-1 pump as drawn (up 0.803 / down 0.572 mV), host early stop
+S0 none                      MAE median  24.62 (p90  35.76) LSB; max|err| (200 random) median  149.5; max|err| on the 5 standard vectors median   99.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S1 per-cell key cal          MAE median   1.73 (p90   2.61) LSB; max|err| (200 random) median   12.0; max|err| on the 5 standard vectors median    6.0; yield (std, <= 7.65)  70.0 %, (random)   8.0 %
+S2 SS-SGD only               MAE median  16.75 (p90  21.66) LSB; max|err| (200 random) median  116.5; max|err| on the 5 standard vectors median   72.5; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+bound, row trim only         MAE median  14.95 (p90  19.24) LSB; max|err| (200 random) median  107.0; max|err| on the 5 standard vectors median   53.5; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S3 cell cal + SS-SGD         MAE median   1.50 (p90   2.36) LSB; max|err| (200 random) median   11.0; max|err| on the 5 standard vectors median    5.0; yield (std, <= 7.65)  74.5 %, (random)  14.5 %
+bound, cell cal + row trim   MAE median   0.97 (p90   1.49) LSB; max|err| (200 random) median    7.0; max|err| on the 5 standard vectors median    4.0; yield (std, <= 7.65)  90.0 %, (random)  59.0 %
+SS-SGD after S1, median cal-set MAE per epoch: 1.65 1.49 1.44 1.43 1.43 1.43 1.43 1.43 1.43 1.43 1.43 1.43
+--- width-1 pump, no early stop (30 epochs)
+S0 none                      MAE median  23.94 (p90  33.00) LSB; max|err| (200 random) median  146.0; max|err| on the 5 standard vectors median   88.5; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S1 per-cell key cal          MAE median   1.68 (p90   2.53) LSB; max|err| (200 random) median   12.0; max|err| on the 5 standard vectors median    6.0; yield (std, <= 7.65)  76.5 %, (random)   6.5 %
+S2 SS-SGD only               MAE median  62.38 (p90  65.37) LSB; max|err| (200 random) median  252.0; max|err| on the 5 standard vectors median  225.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+bound, row trim only         MAE median  15.53 (p90  64.27) LSB; max|err| (200 random) median  111.0; max|err| on the 5 standard vectors median   59.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S3 cell cal + SS-SGD         MAE median   2.14 (p90   4.36) LSB; max|err| (200 random) median   14.0; max|err| on the 5 standard vectors median    8.0; yield (std, <= 7.65)  41.5 %, (random)   4.5 %
+bound, cell cal + row trim   MAE median   0.97 (p90   1.47) LSB; max|err| (200 random) median    7.0; max|err| on the 5 standard vectors median    4.0; yield (std, <= 7.65)  92.0 %, (random)  55.5 %
+SS-SGD after S1, median cal-set MAE per epoch: 1.61 1.94 2.01 1.93 2.01 1.98 1.93 1.98 1.94 1.96 1.93 2.00
+--- width-2 pump (up 1.447 / down 1.205 mV), early stop
+S0 none                      MAE median  24.50 (p90  32.69) LSB; max|err| (200 random) median  149.5; max|err| on the 5 standard vectors median   93.5; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S1 per-cell key cal          MAE median   1.65 (p90   2.50) LSB; max|err| (200 random) median   12.0; max|err| on the 5 standard vectors median    6.0; yield (std, <= 7.65)  78.0 %, (random)  11.5 %
+S2 SS-SGD only               MAE median  17.47 (p90  24.56) LSB; max|err| (200 random) median  118.0; max|err| on the 5 standard vectors median   71.5; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+bound, row trim only         MAE median  14.44 (p90  19.23) LSB; max|err| (200 random) median  102.0; max|err| on the 5 standard vectors median   49.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S3 cell cal + SS-SGD         MAE median   1.64 (p90   2.42) LSB; max|err| (200 random) median   12.0; max|err| on the 5 standard vectors median    6.0; yield (std, <= 7.65)  78.5 %, (random)  11.5 %
+bound, cell cal + row trim   MAE median   0.91 (p90   1.43) LSB; max|err| (200 random) median    7.0; max|err| on the 5 standard vectors median    4.0; yield (std, <= 7.65)  95.0 %, (random)  63.0 %
+SS-SGD after S1, median cal-set MAE per epoch: 1.53 1.52 1.52 1.52 1.52 1.52 1.52 1.52 1.52 1.52 1.52 1.52
+--- width-4 pump (up 2.535 / down 2.543 mV), early stop
+S0 none                      MAE median  24.86 (p90  35.18) LSB; max|err| (200 random) median  149.0; max|err| on the 5 standard vectors median   93.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S1 per-cell key cal          MAE median   1.76 (p90   2.72) LSB; max|err| (200 random) median   13.0; max|err| on the 5 standard vectors median    6.0; yield (std, <= 7.65)  69.5 %, (random)   7.5 %
+S2 SS-SGD only               MAE median  17.76 (p90  25.68) LSB; max|err| (200 random) median  116.0; max|err| on the 5 standard vectors median   67.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+bound, row trim only         MAE median  14.88 (p90  18.70) LSB; max|err| (200 random) median  100.5; max|err| on the 5 standard vectors median   51.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S3 cell cal + SS-SGD         MAE median   1.76 (p90   2.72) LSB; max|err| (200 random) median   13.0; max|err| on the 5 standard vectors median    6.0; yield (std, <= 7.65)  69.5 %, (random)   7.5 %
+bound, cell cal + row trim   MAE median   0.94 (p90   1.48) LSB; max|err| (200 random) median    7.0; max|err| on the 5 standard vectors median    4.0; yield (std, <= 7.65)  88.5 %, (random)  58.5 %
+SS-SGD after S1, median cal-set MAE per epoch: 1.71 1.71 1.71 1.71 1.71 1.71 1.71 1.71 1.71 1.71 1.71 1.71
+--- reference: symmetric 0.264 mV (eta 0.5 %), early stop
+S0 none                      MAE median  23.72 (p90  33.93) LSB; max|err| (200 random) median  151.0; max|err| on the 5 standard vectors median   92.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S1 per-cell key cal          MAE median   1.76 (p90   2.66) LSB; max|err| (200 random) median   12.5; max|err| on the 5 standard vectors median    6.0; yield (std, <= 7.65)  70.0 %, (random)  13.0 %
+S2 SS-SGD only               MAE median  15.47 (p90  20.07) LSB; max|err| (200 random) median  109.0; max|err| on the 5 standard vectors median   57.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+bound, row trim only         MAE median  14.71 (p90  19.51) LSB; max|err| (200 random) median  104.0; max|err| on the 5 standard vectors median   53.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S3 cell cal + SS-SGD         MAE median   1.33 (p90   2.07) LSB; max|err| (200 random) median    9.5; max|err| on the 5 standard vectors median    5.0; yield (std, <= 7.65)  79.5 %, (random)  28.0 %
+bound, cell cal + row trim   MAE median   0.97 (p90   1.49) LSB; max|err| (200 random) median    7.0; max|err| on the 5 standard vectors median    4.0; yield (std, <= 7.65)  93.5 %, (random)  58.0 %
+SS-SGD after S1, median cal-set MAE per epoch: 1.64 1.29 1.24 1.24 1.24 1.24 1.24 1.24 1.24 1.24 1.24 1.24
+--- reference: symmetric 0.264 mV, no early stop
+S0 none                      MAE median  23.94 (p90  33.00) LSB; max|err| (200 random) median  146.0; max|err| on the 5 standard vectors median   88.5; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S1 per-cell key cal          MAE median   1.68 (p90   2.53) LSB; max|err| (200 random) median   12.0; max|err| on the 5 standard vectors median    6.0; yield (std, <= 7.65)  76.5 %, (random)   6.5 %
+S2 SS-SGD only               MAE median  18.93 (p90  50.33) LSB; max|err| (200 random) median  126.0; max|err| on the 5 standard vectors median   77.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+bound, row trim only         MAE median  14.86 (p90  19.20) LSB; max|err| (200 random) median  103.5; max|err| on the 5 standard vectors median   49.0; yield (std, <= 7.65)   0.0 %, (random)   0.0 %
+S3 cell cal + SS-SGD         MAE median   1.60 (p90   3.31) LSB; max|err| (200 random) median   11.0; max|err| on the 5 standard vectors median    6.0; yield (std, <= 7.65)  62.5 %, (random)  18.0 %
+bound, cell cal + row trim   MAE median   0.97 (p90   1.46) LSB; max|err| (200 random) median    7.0; max|err| on the 5 standard vectors median    4.0; yield (std, <= 7.65)  92.0 %, (random)  55.5 %
+SS-SGD after S1, median cal-set MAE per epoch: 1.61 1.40 1.44 1.45 1.43 1.48 1.46 1.45 1.46 1.48 1.48 1.45
+area x4     (all mismatch /   2.0): S0 MAE median 12.36 LSB, max|err| std median 47.5 (S1 at x1: 1.73)
+area x16    (all mismatch /   4.0): S0 MAE median 6.76 LSB, max|err| std median 25.0 (S1 at x1: 1.73)
+area x64    (all mismatch /   8.0): S0 MAE median 3.30 LSB, max|err| std median 11.0 (S1 at x1: 1.73)
+area x256   (all mismatch /  16.0): S0 MAE median 1.57 LSB, max|err| std median 6.0 (S1 at x1: 1.73)
+A_eq/A (uncalibrated chain matching the per-cell-calibrated one): between 64 and 256

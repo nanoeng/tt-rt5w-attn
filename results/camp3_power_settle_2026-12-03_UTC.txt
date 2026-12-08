@@ -1,0 +1,20 @@
+RT5W -- task: camp-3 (analog softmax) comparison, sky130 power and settling, 2026-12-03 UTC
+Scripts: design/tb/tb_power.py (rt5w_analog supply), design/tb/tb_softmax_settle.py (softmax core step response)
+Run: ./px pd sh -c 'cd design && PYTHONPATH=.:tb:blocks python tb/<script>'
+
+Macro (rt5w_analog: bias, IDACs, 4x4 array, k-scale, softmax, readout), 3.3 V, one vector, ch0 + DAC 128:
+  corner      active          +V_B probe   gated (bias_en=0)   softmax core
+  tt 27 C     16.915 uA 55.8uW  21.307 uA   3.545 uA (11.7 uW)  4.077 uA 13.46 uW
+  ss -40 C    13.483 uA 44.5uW  16.773 uA   3.323 uA (11.0 uW)  3.146 uA 10.38 uW
+  ff 125 C    21.918 uA 72.3uW  27.768 uA   3.960 uA (13.1 uW)  5.424 uA 17.90 uW
+  Pass = 1000-clk settle window + 4 ch x 8 bit x 16 clk at 20 MHz = 75.6 us -> 4.22 / 3.36 / 5.47 nJ per pass.
+  Method note: a DC operating point leaves the NAND SR latch at its metastable mid-rail point (71 uA crowbar in the
+  latch, i.e. 87.7 uA "active"); a 6 us transient with one adc_lat pulse resolves it (numbers above).
+
+Softmax core step response (schematic, ideal score currents, +-0.5 LSB settling):
+  tt 27 C   (0,0,0,0)->(18,16,0,0): 10.96 us, 13.46 uW, 147.5 pJ (36.9 pJ/el), codes [229,25,0,0]
+            (12,12,12,12)->(18,0,0,0): 12.42 us, 11.87 uW, 147.4 pJ
+  ss -40 C  10.82 / 12.26 us, 112.4 / 112.2 pJ (28.1 pJ/el)
+  ff 125 C  11.14 / 12.64 us, 199.4 / 199.7 pJ (49.9 pJ/el)
+  Same energy for both steps at each corner: consistent with the WI settling-energy law (bias-independent).
+Layout: rt5w_softmax 104.48 x 219.025 um = 22,884 um^2 (5,721 um^2 per element).

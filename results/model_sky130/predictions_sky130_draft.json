@@ -1,0 +1,100 @@
+{
+ "frozen": false,
+ "note": "Draft predictions from the sky130 re-modelling (2026-12-08). To be frozen (tagged commit + SHA-256 of this file) at gate G0, before any die is powered. Every number: ngspice on the sky130 schematics/PEX, open_pdks sky130A, PDK mismatch model (MC_MM_SWITCH=1).",
+ "P1": {
+  "claim": "Energy per softmax decision (core, chip keep-alive I_u/25) lies in the simulated corner span",
+  "value_pJ": {
+   "tt27": [
+    326,
+    335
+   ],
+   "ss-40": [
+    247,
+    254
+   ],
+   "ff125": [
+    439,
+    451
+   ]
+  },
+  "silicon_test": "core energy is not separable on silicon; test the macro: pass energy = P_active x t_pass, P_active 44.5..72.3 uW (ss..ff), I_DD on VAPWR",
+  "pass": "measured macro active I_DD within 13.5..21.9 uA at the matching temperature, +-20 % die-to-die (sigma to be set from MC of the macro)"
+ },
+ "P1b": {
+  "claim": "Settling-energy law: E_dec = kappa E0, kappa ~ (I_tot/I_K) x 0.68, bias-independent in weak inversion",
+  "sim": "E within -11/+7 % over a 128x bias range (s = 1/8..16), kappa 505..527 (s <= 2)",
+  "silicon_test": "I_ref is NOT adjustable on the die (ua[0] is the I_u monitor). Levers: temperature (I_u 96..160 nA over -40..125 C, PTAT) and the settle window (0x05/0x06). Measure the window at which codes stop changing (T_s) and I_DD at each temperature.",
+  "pass": "T_s x I_DD constant within +-15 % over the temperatures where I_u changes by >= 1.4x"
+ },
+ "P2": {
+  "claim": "Illustrated-Transformer vector (x = [18,16,0,0]) gives codes [225,30,0,0] after per-cell key calibration",
+  "pass": "max |code - ideal| <= 8 LSB (post-layout nominal chain error 8 / 8 / 11 LSB tt/ss/ff; die model after cell cal: max on standard vectors median 6 LSB)"
+ },
+ "P2b": {
+  "claim": "Without per-cell key calibration the chain is mismatch-limited",
+  "sim": "full-chain MC (30 dies): MAE median 24.7 LSB, max|err| median 93 LSB, 0/30 within 7.65 LSB",
+  "pass": "uncalibrated MAE over the standard vectors >= 10 LSB on >= 80 % of dies (prediction of failure, falsifiable)"
+ },
+ "P2c": {
+  "claim": "Per-cell two-point key calibration (codes + V_B) brings the chain to the quantisation/offset floor",
+  "sim": "die model (validated vs transistor MC: S0 24.2 vs 24.7 LSB): MAE median 1.73 LSB, max on std vectors 6 LSB, 70 % of dies <= 7.65 LSB; dominant residual: per-row softmax offset d_j (sigma 3.0 %)",
+  "pass": "median MAE after calibration <= 3 LSB; fraction of dies within 7.65 LSB reported as a Clopper-Pearson interval"
+ },
+ "P3": {
+  "claim": "On-die SS-SGD row trim (as drawn, pulse width 1, host stops when the cal-set MAE stops falling)",
+  "sim": {
+   "without_cell_cal": "MAE 24.6 -> 16.8 LSB (bound 15.0); 88.5 % of dies improve",
+   "after_cell_cal": "MAE 1.73 -> 1.50 LSB (bound 0.97); paired median gain 0, mean 0.18 LSB, 33 % of dies improve",
+   "no_early_stop": "after cell cal 1.68 -> 2.14 LSB: the pump asymmetry (+40 %) makes sign-sign drift"
+  },
+  "endpoints": {
+   "primary": "paired gain > 0 without cell cal (power ~1 at 10 dies)",
+   "secondary": "paired gain > 0 after cell cal: power 0.20 at 10 dies, 0.91 at 20 dies (Wilcoxon, one-sided 5 %)",
+   "dropped": "gain >= 0.4 LSB after cell cal: power ~0 (the model predicts it fails)"
+  }
+ },
+ "P3b": {
+  "claim": "Trim cell pump",
+  "sim": "tt27: up 0.80 / down 0.57 mV per 50 ns pulse (eta 1.52 / 1.08 %); ss-40: 1.35 / 0.30 mV; ff125: UP lowers w (-0.31 mV), DOWN 2.14 mV; width 4: ff +1.8 / +5.5 mV, tt 2.54 / 2.54 mV",
+  "silicon_test": "per-row step vs pulse width (0x0A = 1, 2, 4, 8) at 3 temperatures from the code change of a fixed vector",
+  "pass": "sign of the UP step correct at width >= 4 at all temperatures; width-1 UP step negative at >= 100 C (predicted)"
+ },
+ "P3c": {
+  "claim": "Trim/key storage droop (BSIM leakage, gmin 1e-15)",
+  "sim_uV_per_ms": {
+   "-40": -6,
+   "27": -9,
+   "85": -840,
+   "125": -34825
+  },
+  "pass": "droop at 27 C below 0.1 mV/ms; at 85 C between 0.2 and 4 mV/ms (order of magnitude)"
+ },
+ "P4": {
+  "claim": "Temperature: score scale PTAT/R-cancelled; stored keys flatten as ln k ~ 1/T",
+  "sim": "keys held from 27 C: max err 16 (-40), 7 (27), 17 (85), 22 (125) LSB; keys re-written with nU_T,p(T) using ua[0] as the thermometer: 6..8 LSB at every T",
+  "pass": "re-written-key error within 3 LSB of the 27 C error at each measured T; held-key error grows with |T - 27 C|"
+ },
+ "P5": {
+  "claim": "Standby and rate",
+  "sim": "gated macro 3.3..4.0 uA (11.0..13.1 uW), dominated by the 2.2 uA reference divider; r* < 0 vs a 1.78 uW incumbent; pass-rate limited (7.4..8.0 k/s with wake) vs a 500 uW camera",
+  "pass": "gated I_DD within 2.5..5 uA"
+ },
+ "M": {
+  "requirements": {
+   "R1": "falsified",
+   "R1t": "falsified",
+   "R2": "holds",
+   "R2t": "falsified",
+   "R3": "falsified (3.9 % at 124 C)",
+   "R4": "holds",
+   "R5": "holds",
+   "R6": "holds (needs I_E test output: not observable on this die)",
+   "R7": "holds with the sky130 limit V_B in 0.60..2.50 V (buffer linear, all corners); record 0.91..1.73 V",
+   "C1": "falsified (chain max|err| up to 11.4 LSB vs 7.65)",
+   "C2": "holds (winner kept)"
+  },
+  "M1a": "no requirement that holds in falsification fails on any die (observable subset: R2, R4, R5, R7, C2)",
+  "M1b": "Spearman r_s >= 0.7 between rho_min and the silicon margin over the observable requirements",
+  "M1c": "falsified requirements fail in the falsifier's worst-case region (hot corner for R3, small-ks rows for C1)"
+ }
+}
